@@ -1,0 +1,19 @@
+Black scholes introduction
+    LE MODELE DE BLACK-SCHOLES
+
+Introduction et contexte historique
+
+Le modele de Black-Scholes, publie en 1973 par Fischer Black et Myron Scholes dans leur article "The Pricing of Options and Corporate Liabilities", avec une contribution theorique majeure de Robert Merton, constitue le premier cadre mathematique complet pour la valorisation des options europeennes. Merton et Scholes recevront le prix Nobel d'economie en 1997 pour ces travaux (Black etant decede en 1995, non eligible). Ce modele a transforme la finance de marche en fournissant une formule fermee permettant de calculer le prix theorique d'une option, la ou auparavant la valorisation reposait sur des approximations empiriques.
+
+Hypotheses fondamentales du modele
+
+Le modele de Black-Scholes repose sur un ensemble d'hypotheses simplificatrices :
+
+1. Le prix de l'actif sous-jacent suit un mouvement brownien geometrique, c'est-a-dire que les rendements logarithmiques du sous-jacent sont distribues selon une loi normale, avec une volatilite constante dans le temps.
+2. Il n'existe pas d'opportunite d'arbitrage sur le marche.
+3. Il est possible d'emprunter et de preter au meme taux d'interet sans risque, constant sur toute la duree de vie de l'option.
+4. Il n'y a pas de couts de transaction ni de taxes.
+5. Le sous-jacent ne verse pas de dividendes pendant la duree de vie de l'option (version originale du modele ; des extensions existent pour integrer les dividendes).
+6. Les actifs sont parfaitement divisibles et la vente a decouvert est autorisee sans restriction.
+7. La negociation est continue dans le temps.
+    

@@ -1,0 +1,21 @@
+
+        DEEP LEARNING CONCEPTS APPLIED IN FINANCE
+
+Introduction
+
+Deep learning has progressively been adopted in quantitative finance to complement 
+or replace classical econometric models, particularly in tasks involving noisy, 
+high-dimensional, or sequential data where traditional linear models struggle to 
+capture complex nonlinear dependencies.
+
+Recurrent Neural Networks and LSTM for Time Series Forecasting
+
+Financial time series, such as stock returns, exchange rates, or volatility indices, 
+exhibit sequential dependencies and temporal patterns that recurrent architectures are designed to capture. Long Short-Term Memory networks (LSTM) address the vanishing gradient problem of 
+vanilla RNNs through gated mechanisms (input gate, forget gate, output gate) 
+that regulate the flow of information across time steps. This allows the network 
+to retain relevant long-term dependencies, such as momentum or mean-reversion patterns, while discarding irrelevant short-term noise. 
+LSTMs are commonly applied to price prediction, volatility forecasting,
+and algorithmic trading signal generation using sliding windows of historical 
+data as input sequences.
+    
