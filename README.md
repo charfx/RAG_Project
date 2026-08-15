@@ -7,9 +7,12 @@ ChromaDB, retrieves the most relevant chunks for a query, and (next step) feeds 
 to a Groq-hosted LLM to generate grounded answers.
 
 > **Status:** actively in progress. Ingestion, chunking, embedding, vector storage, and
-> retrieval are working end-to-end in the notebooks. The generation step (LLM + prompt
+> retrieval are working end-to-end in the notebooks, and that pipeline is now being ported
+> out of `note_book/` into reusable modules under `src/` (document loading and the
+> chunking/embedding pipeline are ported; a Chroma-backed vector store, search, and a runnable
+> `app.py` entry point are still being wired up). The generation step (LLM + prompt
 > augmentation via `langchain-groq`) is the current work in progress, and `main.py` is still
-> a placeholder entry point — the real pipeline currently lives in `note_book/`.
+> a placeholder — `app.py` is the new (WIP) script entry point.
 
 ## Pipeline
 
@@ -52,7 +55,15 @@ Augmentation + Generation (LangChain + Groq LLM)  ← in progress
 
 ```
 RAG_Project/
-├── main.py                    # Entry point (placeholder — pipeline not wired in yet)
+├── main.py                    # Placeholder entry point (not the real pipeline)
+├── app.py                     # WIP script entry point — wires src/ modules together
+├── src/                       # Pipeline logic, ported out of the notebook into reusable modules
+│   ├── __init__.py            # (empty — package marker)
+│   ├── data_loader.py         # load_all_documents(): PDF ingestion via PyPDFLoader
+│   ├── embedding.py           # Embedding_Pipline: chunking (RecursiveCharacterTextSplitter)
+│   │                          #   + embedding (SentenceTransformer, all-MiniLM-L6-v2)
+│   ├── vector_store.py        # FAISS-backed vector store — drafted, currently commented out
+│   └── search.py              # (empty — retrieval/search logic not yet added)
 ├── note_book/
 │   ├── PDF_loader.ipynb       # Full pipeline: loading → chunking → embedding → Chroma → retrieval → (LLM)
 │   └── document.ipynb         # Scratch/exploration notebook for document loaders
@@ -109,6 +120,22 @@ Then run [`note_book/PDF_loader.ipynb`](note_book/PDF_loader.ipynb), which will:
 4. Persist embeddings to a local ChromaDB collection at `data/Vector_store` (`VectorStore` class)
 5. Retrieve top-k relevant chunks for a query (`RAGRetrievel` class)
 
+#### `src/` modules (in progress)
+
+The same steps are being ported into a plain-Python package so the pipeline doesn't have to
+live in a notebook. Right now [`app.py`](app.py) wires up loading, chunking, and embedding:
+
+```bash
+uv run python app.py
+```
+
+This calls [`src/data_loader.py`](src/data_loader.py)'s `load_all_documents()` to load PDFs,
+then [`src/embedding.py`](src/embedding.py)'s `Embedding_Pipline` to chunk and embed them.
+Vector storage (`src/vector_store.py`) and retrieval (`src/search.py`) aren't wired in yet —
+`vector_store.py` currently holds a drafted-but-commented-out FAISS store, and `search.py` is
+still empty — so for now the notebook remains the only path that goes end-to-end through
+retrieval.
+
 ## Roadmap
 
 - [x] Multi-format document loading (PDF via PyPDF/PyMuPDF, TXT)
@@ -116,11 +143,13 @@ Then run [`note_book/PDF_loader.ipynb`](note_book/PDF_loader.ipynb), which will:
 - [x] Local embeddings with Sentence-Transformers
 - [x] Persistent vector storage with ChromaDB
 - [x] Similarity-based retrieval with score thresholding
+- [ ] Port the notebook pipeline into `src/` modules (loading ✅, chunking/embedding ✅,
+      vector store 🚧, search 🚧)
 - [ ] Prompt augmentation (context + query → prompt template)
 - [ ] LLM answer generation via `langchain-groq`
-- [ ] Wire the full pipeline into `main.py` as a script/CLI or API
+- [ ] Wire the full pipeline into `app.py`/`main.py` as a script/CLI or API
 - [ ] Evaluation of retrieval quality / answer relevance
-- [ ] Swap FAISS in as an alternative vector store (already a dependency)
+- [ ] Finish the FAISS vector store draft in `src/vector_store.py` as an alternative to Chroma
 
 ## Notes
 
